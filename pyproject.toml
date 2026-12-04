@@ -1,0 +1,26 @@
+[project]
+name = "voice-agy"
+version = "0.1.0"
+description = "Automatic Edge-TTS voice playback hook for Antigravity"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "edge-tts>=7.0.0",
+]
+
+[project.scripts]
+voice-agy = "voice_agy.cli:main"
+voice-agy-hook = "voice_agy.hook:main"
+voice-agy-player = "voice_agy.player:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voice_agy"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
